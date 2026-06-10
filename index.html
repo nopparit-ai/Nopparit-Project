@@ -96,6 +96,7 @@
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th { color: var(--muted); font-weight: 600; padding: 9px 10px; border-bottom: 1px solid var(--border2); text-align: left; white-space: nowrap; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; background: var(--card2); }
   td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr:hover td { background: var(--hover); }
 
   /* ── Pills ── */
@@ -384,12 +385,33 @@
   <div class="sec-title"><span class="dot" style="background:var(--teal)"></span>Revenue Dashboard — Report_2026.xlsx</div>
   <div class="branch-ctx" id="bctx-tab1">📍 <strong id="bctx1-name"></strong>&nbsp;·&nbsp;<span id="bctx1-info"></span></div>
   <div class="kg">
-    <div class="kc"><div class="kl">YTD Revenue (Jan–Apr)</div><div class="kv">฿12.13M</div><div class="ks mu">target ฿15.88M</div></div>
-    <div class="kc"><div class="kl">Target achievement</div><div class="kv">76.4%</div><div class="ks warn">⚠ ต่ำกว่า target</div></div>
-    <div class="kc"><div class="kl">Gross Profit รวม</div><div class="kv">฿5.90M</div><div class="ks ok">GP% 48.6%</div></div>
-    <div class="kc"><div class="kl">Total jobs (QTY)</div><div class="kv">5,153</div><div class="ks mu">all categories</div></div>
-    <div class="kc"><div class="kl">iPhone revenue share</div><div class="kv">76%</div><div class="ks mu">ครองอันดับ 1</div></div>
-    <div class="kc"><div class="kl">OOW% (Apr)</div><div class="kv">54.1%</div><div class="ks warn">⚠ Rising trend</div></div>
+    <div class="kc">
+      <div class="kl" id="rev_kpi_lbl1">YTD Revenue (Jan–May) Service+Labor</div>
+      <div class="kv" id="rev_kpi_v1">฿13.20M</div>
+      <div class="ks mu" id="rev_kpi_s1">target ฿15.88M · Labor ฿1.07M</div>
+    </div>
+    <div class="kc">
+      <div class="kl">Target achievement</div>
+      <div class="kv" id="rev_kpi_v2">103.15%</div>
+      <div class="ks warn" id="rev_kpi_s2">⚠ ต่ำกว่า target</div>
+    </div>
+    <div class="kc">
+      <div class="kl">Gross Profit (Service)</div>
+      <div class="kv" id="rev_kpi_v3">฿5.74M</div>
+      <div class="ks ok" id="rev_kpi_s3">GP% 47.3%</div>
+    </div>
+    <div class="kc">
+      <div class="kl">Total jobs (Jan–May)</div>
+      <div class="kv" id="rev_kpi_v4">8,701</div>
+      <div class="ks mu" id="rev_kpi_s4">Jan–May 9 สาขา</div>
+    </div>
+    <div class="kc">
+      <div class="kl">Avg. Revenue / Job</div>
+      <div class="kv" id="rev_kpi_v5" style="color:var(--blue)">฿1,882.53</div>
+      <div class="ks mu" id="rev_kpi_s5">Combined Rev ÷ Jobs</div>
+    </div>
+    <div class="kc"><div class="kl">iPhone revenue share</div><div class="kv">76.00%</div><div class="ks mu">ครองอันดับ 1</div></div>
+    <div class="kc"><div class="kl">OOW% (Apr)</div><div class="kv">54.10%</div><div class="ks warn">⚠ Rising trend</div></div>
   </div>
   <div class="r2">
     <div class="card"><div class="ct">Monthly Revenue vs Target</div><div style="position:relative;height:220px"><canvas id="rev_c1"></canvas></div></div>
@@ -401,9 +423,47 @@
     <div class="card"><div class="ct">Warranty & Channel mix</div><div style="position:relative;height:200px"><canvas id="rev_c5"></canvas></div><div class="leg" id="rev_leg5"></div></div>
   </div>
   <div class="card">
-    <div class="ct">Branch revenue ranking — YTD 2026</div>
-    <table><thead><tr><th>#</th><th>สาขา</th><th>Revenue (฿)</th><th>GP (฿)</th><th>GP%</th><th>สัดส่วน</th></tr></thead>
+    <div class="ct">Branch revenue ranking — YTD 2026 (Service + Labor)</div>
+    <table><thead><tr><th>#</th><th>สาขา</th><th>Service Rev (฿)</th><th>Labor Rev (฿)</th><th>รวม Rev (฿)</th><th>GP (฿)</th><th>GP%</th><th style="text-align:right">Jobs<br><span style="font-weight:400;font-size:10px">(Jan–May)</span></th><th style="text-align:right">Avg Rev/Job</th><th>สัดส่วน</th></tr></thead>
     <tbody id="rev_tbl"></tbody></table>
+  </div>
+  <div class="r2" style="margin-top:14px">
+    <div class="card">
+      <div class="ct">Revenue รายสาขา — รายเดือน (฿)</div>
+      <div style="position:relative;height:270px"><canvas id="rev_c6"></canvas></div>
+      <div class="leg" id="rev_leg6"></div>
+    </div>
+    <div class="card">
+      <div class="ct">GP รายสาขา — รายเดือน (฿)</div>
+      <div style="position:relative;height:270px"><canvas id="rev_c7"></canvas></div>
+      <div class="leg" id="rev_leg7"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="ct">Revenue &amp; GP รายสาขา รายเดือน — Jan–May 2026</div>
+    <div style="overflow-x:auto">
+    <table id="rev_monthly_tbl" style="min-width:960px;font-size:12px">
+      <thead>
+        <tr>
+          <th rowspan="2" style="min-width:130px">สาขา</th>
+          <th colspan="2" style="text-align:center;border-bottom:0;background:rgba(91,156,246,0.12)">ม.ค. 2026</th>
+          <th colspan="2" style="text-align:center;border-bottom:0;background:rgba(52,211,153,0.10)">ก.พ. 2026</th>
+          <th colspan="2" style="text-align:center;border-bottom:0;background:rgba(251,191,36,0.10)">มี.ค. 2026</th>
+          <th colspan="2" style="text-align:center;border-bottom:0;background:rgba(167,139,250,0.10)">เม.ย. 2026</th>
+          <th colspan="2" style="text-align:center;border-bottom:0;background:rgba(255,255,255,0.05)">YTD รวม</th>
+          <th rowspan="2" style="text-align:center">GP%</th>
+        </tr>
+        <tr>
+          <th style="text-align:right;background:rgba(91,156,246,0.08)">Revenue</th><th style="text-align:right;color:var(--teal);background:rgba(91,156,246,0.08)">GP</th>
+          <th style="text-align:right;background:rgba(52,211,153,0.06)">Revenue</th><th style="text-align:right;color:var(--teal);background:rgba(52,211,153,0.06)">GP</th>
+          <th style="text-align:right;background:rgba(251,191,36,0.06)">Revenue</th><th style="text-align:right;color:var(--teal);background:rgba(251,191,36,0.06)">GP</th>
+          <th style="text-align:right;background:rgba(167,139,250,0.06)">Revenue</th><th style="text-align:right;color:var(--teal);background:rgba(167,139,250,0.06)">GP</th>
+          <th style="text-align:right;background:rgba(255,255,255,0.03)">Revenue</th><th style="text-align:right;color:var(--teal);background:rgba(255,255,255,0.03)">GP</th>
+        </tr>
+      </thead>
+      <tbody id="rev_monthly_tbody"></tbody>
+    </table>
+    </div>
   </div>
 </div>
 
@@ -416,13 +476,13 @@
   <div class="info-box">📌 ข้อมูลรวม Jan–May 2026 — <strong>~11,193 rows</strong> (job early.xlsx + Job Repair May.csv) — <strong>8,595 unique jobs</strong> นับจาก Service No. ที่ไม่ซ้ำ แยกตาม Location · อัปเดต <strong>Jun 2026</strong></div>
   <div class="kg">
     <div class="kc"><div class="kl">Unique jobs (Service No.)</div><div class="kv">8,595</div><div class="ks mu">ไม่นับซ้ำ 9 สาขา Jan–May</div></div>
-    <div class="kc"><div class="kl">Completed jobs</div><div class="kv">8,152</div><div class="ks ok">94.8% completion rate</div></div>
-    <div class="kc"><div class="kl">SLA เฉลี่ย (≤5 วัน)</div><div class="kv">73.2%</div><div class="ks warn">⚠ ต่ำกว่า target 80%</div></div>
-    <div class="kc"><div class="kl">Avg TAT รวม</div><div class="kv">4.0 วัน</div><div class="ks warn">⚠ Watch</div></div>
-    <div class="kc"><div class="kl">In-warranty</div><div class="kv">5,043</div><div class="ks ok">58.7%</div></div>
-    <div class="kc"><div class="kl">OOW</div><div class="kv">3,552</div><div class="ks warn">41.3%</div></div>
-    <div class="kc"><div class="kl">Carry-in</div><div class="kv">4,579</div><div class="ks mu">53.3%</div></div>
-    <div class="kc"><div class="kl">Mail-in</div><div class="kv">4,016</div><div class="ks mu">46.7%</div></div>
+    <div class="kc"><div class="kl">Completed jobs</div><div class="kv">8,152</div><div class="ks ok">94.80% completion rate</div></div>
+    <div class="kc"><div class="kl">SLA เฉลี่ย (≤5 วัน)</div><div class="kv">73.20%</div><div class="ks warn">⚠ ต่ำกว่า target 80%</div></div>
+    <div class="kc"><div class="kl">Avg TAT รวม</div><div class="kv">4.0 Days</div><div class="ks warn">⚠ Watch</div></div>
+    <div class="kc"><div class="kl">In-warranty</div><div class="kv">5,043</div><div class="ks ok">58.70%</div></div>
+    <div class="kc"><div class="kl">OOW</div><div class="kv">3,552</div><div class="ks warn">41.30%</div></div>
+    <div class="kc"><div class="kl">Carry-in</div><div class="kv">4,579</div><div class="ks mu">53.30%</div></div>
+    <div class="kc"><div class="kl">Mail-in</div><div class="kv">4,016</div><div class="ks mu">46.70%</div></div>
   </div>
   <div class="r2">
     <div class="card"><div class="ct">Jobs รายเดือน (stacked by branch)</div><div style="position:relative;height:230px"><canvas id="job_c1"></canvas></div><div class="leg" id="job_leg1"></div></div>
@@ -448,11 +508,11 @@
   <div class="branch-ctx" id="bctx-tab3">📍 <strong id="bctx3-name"></strong>&nbsp;·&nbsp;<span id="bctx3-info"></span></div>
   <div class="kg">
     <div class="kc"><div class="kl">Labor Records</div><div class="kv">1,717</div><div class="ks ok">9 สาขา</div></div>
-    <div class="kc"><div class="kl">Total Revenue</div><div class="kv">฿1.07M</div><div class="ks ok">Apple reimburse</div></div>
-    <div class="kc"><div class="kl">Matched (GSX)</div><div class="kv">1,389</div><div class="ks ok">80.9% match rate</div></div>
+    <div class="kc"><div class="kl">Total Revenue</div><div class="kv">฿1,071,184.00</div><div class="ks ok">Apple reimburse</div></div>
+    <div class="kc"><div class="kl">Matched (GSX)</div><div class="kv">1,389</div><div class="ks ok">80.90% match rate</div></div>
     <div class="kc"><div class="kl">Unmatched Labor</div><div class="kv">328</div><div class="ks warn">no job record</div></div>
     <div class="kc"><div class="kl">Job-only GSX</div><div class="kv">2,817</div><div class="ks mu">no labor claim</div></div>
-    <div class="kc"><div class="kl">Service Excellence</div><div class="kv">33.1%</div><div class="ks warn">score = 100</div></div>
+    <div class="kc"><div class="kl">Service Excellence</div><div class="kv">33.10%</div><div class="ks warn">score = 100</div></div>
   </div>
   <div class="flow">
     <div class="fbox"><div style="font-size:12px;color:var(--muted)">Labor File</div><div style="font-size:26px;font-weight:700;color:var(--amber);margin:6px 0">1,717</div><div style="font-size:11px;color:var(--muted)">GSX No. · 9 สาขา · Jan–Apr</div><div style="font-size:12px;color:var(--amber);margin-top:4px">฿1,071,184 THB</div></div>
@@ -474,16 +534,16 @@
     <table>
       <thead><tr><th>Branch</th><th style="text-align:right">Records</th><th style="text-align:right">Matched</th><th style="text-align:right">Match%</th><th style="text-align:right">Revenue (THB)</th><th style="text-align:right">Excellence%</th><th style="text-align:right">Carry-in</th><th style="text-align:right">Mail-in</th></tr></thead>
       <tbody>
-        <tr data-branch="iServe: Central Mahachai"><td>iServe: Central Mahachai</td><td style="text-align:right">319</td><td style="text-align:right">275</td><td style="text-align:right"><span class="pill p-ok">86.2%</span></td><td style="text-align:right">195,508</td><td style="text-align:right">41.7%</td><td style="text-align:right">318</td><td style="text-align:right">1</td></tr>
-        <tr data-branch="iStudio: Central Ubon"><td>iStudio: Central Ubon</td><td style="text-align:right">271</td><td style="text-align:right">206</td><td style="text-align:right"><span class="pill p-ok">76.0%</span></td><td style="text-align:right">178,440</td><td style="text-align:right">32.5%</td><td style="text-align:right">271</td><td style="text-align:right">0</td></tr>
-        <tr data-branch="iStudio: Central Chanthaburi"><td>iStudio: Central Chanthaburi</td><td style="text-align:right">277</td><td style="text-align:right">235</td><td style="text-align:right"><span class="pill p-ok">84.8%</span></td><td style="text-align:right">176,747</td><td style="text-align:right">34.7%</td><td style="text-align:right">277</td><td style="text-align:right">0</td></tr>
-        <tr data-branch="iStudio: Central Nakhon Pathom"><td>iStudio: Central Nakhon Pathom</td><td style="text-align:right">274</td><td style="text-align:right">232</td><td style="text-align:right"><span class="pill p-ok">84.7%</span></td><td style="text-align:right">170,388</td><td style="text-align:right">30.3%</td><td style="text-align:right">274</td><td style="text-align:right">0</td></tr>
-        <tr data-branch="iStudio: Central Rama 3"><td>iStudio: Central Rama 3</td><td style="text-align:right">246</td><td style="text-align:right">193</td><td style="text-align:right"><span class="pill p-warn">78.5%</span></td><td style="text-align:right">143,930</td><td style="text-align:right">29.7%</td><td style="text-align:right">245</td><td style="text-align:right">1</td></tr>
-        <tr data-branch="iStudio: CentralWorld"><td>iStudio: CentralWorld</td><td style="text-align:right">79</td><td style="text-align:right">45</td><td style="text-align:right"><span class="pill p-bad">57.0%</span></td><td style="text-align:right">54,055</td><td style="text-align:right">38.0%</td><td style="text-align:right">79</td><td style="text-align:right">0</td></tr>
-        <tr data-branch="iStudio: One Bangkok"><td>iStudio: One Bangkok</td><td style="text-align:right">72</td><td style="text-align:right">53</td><td style="text-align:right"><span class="pill p-warn">73.6%</span></td><td style="text-align:right">53,409</td><td style="text-align:right">43.1%</td><td style="text-align:right">72</td><td style="text-align:right">0</td></tr>
-        <tr data-branch="iStudio: Siam Paragon 2nd Floor"><td>iStudio: Siam Paragon</td><td style="text-align:right">115</td><td style="text-align:right">95</td><td style="text-align:right"><span class="pill p-ok">82.6%</span></td><td style="text-align:right">52,388</td><td style="text-align:right">12.2%</td><td style="text-align:right">115</td><td style="text-align:right">0</td></tr>
-        <tr data-branch="iStudio: Central Embassy"><td>iStudio: Central Embassy</td><td style="text-align:right">64</td><td style="text-align:right">55</td><td style="text-align:right"><span class="pill p-ok">85.9%</span></td><td style="text-align:right">46,319</td><td style="text-align:right">31.2%</td><td style="text-align:right">64</td><td style="text-align:right">0</td></tr>
-        <tr style="font-weight:700;border-top:2px solid var(--border)"><td>TOTAL</td><td style="text-align:right">1,717</td><td style="text-align:right">1,389</td><td style="text-align:right"><span class="pill p-ok">80.9%</span></td><td style="text-align:right">1,071,184</td><td style="text-align:right">33.1%</td><td style="text-align:right">1,715</td><td style="text-align:right">2</td></tr>
+        <tr data-branch="iServe: Central Mahachai"><td>iServe: Central Mahachai</td><td style="text-align:right">319</td><td style="text-align:right">275</td><td style="text-align:right"><span class="pill p-ok">86.20%</span></td><td style="text-align:right">฿195,508.00</td><td style="text-align:right">41.70%</td><td style="text-align:right">318</td><td style="text-align:right">1</td></tr>
+        <tr data-branch="iStudio: Central Ubon"><td>iStudio: Central Ubon</td><td style="text-align:right">271</td><td style="text-align:right">206</td><td style="text-align:right"><span class="pill p-ok">76.00%</span></td><td style="text-align:right">฿178,440.00</td><td style="text-align:right">32.50%</td><td style="text-align:right">271</td><td style="text-align:right">0</td></tr>
+        <tr data-branch="iStudio: Central Chanthaburi"><td>iStudio: Central Chanthaburi</td><td style="text-align:right">277</td><td style="text-align:right">235</td><td style="text-align:right"><span class="pill p-ok">84.80%</span></td><td style="text-align:right">฿176,747.00</td><td style="text-align:right">34.70%</td><td style="text-align:right">277</td><td style="text-align:right">0</td></tr>
+        <tr data-branch="iStudio: Central Nakhon Pathom"><td>iStudio: Central Nakhon Pathom</td><td style="text-align:right">274</td><td style="text-align:right">232</td><td style="text-align:right"><span class="pill p-ok">84.70%</span></td><td style="text-align:right">฿170,388.00</td><td style="text-align:right">30.30%</td><td style="text-align:right">274</td><td style="text-align:right">0</td></tr>
+        <tr data-branch="iStudio: Central Rama 3"><td>iStudio: Central Rama 3</td><td style="text-align:right">246</td><td style="text-align:right">193</td><td style="text-align:right"><span class="pill p-warn">78.50%</span></td><td style="text-align:right">฿143,930.00</td><td style="text-align:right">29.70%</td><td style="text-align:right">245</td><td style="text-align:right">1</td></tr>
+        <tr data-branch="iStudio: CentralWorld"><td>iStudio: CentralWorld</td><td style="text-align:right">79</td><td style="text-align:right">45</td><td style="text-align:right"><span class="pill p-bad">57.00%</span></td><td style="text-align:right">฿54,055.00</td><td style="text-align:right">38.00%</td><td style="text-align:right">79</td><td style="text-align:right">0</td></tr>
+        <tr data-branch="iStudio: One Bangkok"><td>iStudio: One Bangkok</td><td style="text-align:right">72</td><td style="text-align:right">53</td><td style="text-align:right"><span class="pill p-warn">73.60%</span></td><td style="text-align:right">฿53,409.00</td><td style="text-align:right">43.10%</td><td style="text-align:right">72</td><td style="text-align:right">0</td></tr>
+        <tr data-branch="iStudio: Siam Paragon 2nd Floor"><td>iStudio: Siam Paragon</td><td style="text-align:right">115</td><td style="text-align:right">95</td><td style="text-align:right"><span class="pill p-ok">82.60%</span></td><td style="text-align:right">฿52,388.00</td><td style="text-align:right">12.20%</td><td style="text-align:right">115</td><td style="text-align:right">0</td></tr>
+        <tr data-branch="iStudio: Central Embassy"><td>iStudio: Central Embassy</td><td style="text-align:right">64</td><td style="text-align:right">55</td><td style="text-align:right"><span class="pill p-ok">85.90%</span></td><td style="text-align:right">฿46,319.00</td><td style="text-align:right">31.20%</td><td style="text-align:right">64</td><td style="text-align:right">0</td></tr>
+        <tr style="font-weight:700;border-top:2px solid var(--border)"><td>TOTAL</td><td style="text-align:right">1,717</td><td style="text-align:right">1,389</td><td style="text-align:right"><span class="pill p-ok">80.90%</span></td><td style="text-align:right">฿1,071,184.00</td><td style="text-align:right">33.10%</td><td style="text-align:right">1,715</td><td style="text-align:right">2</td></tr>
       </tbody>
     </table>
   </div>
@@ -591,8 +651,8 @@
     <div class="kc"><div class="kl">Display / Screen Repair</div><div class="kv" style="color:var(--blue)">662</div><div class="ks mu">9.6% of all jobs</div></div>
     <div class="kc"><div class="kl">Charging / Port</div><div class="kv" style="color:var(--amber)">337</div><div class="ks mu">4.9% of all jobs</div></div>
     <div class="kc"><div class="kl">Top Model</div><div class="kv" style="color:var(--blue)">iPhone 13</div><div class="ks mu">1,019 jobs (14.8%)</div></div>
-    <div class="kc"><div class="kl">iPhone share</div><div class="kv" style="color:var(--purple)">66.5%</div><div class="ks mu">4,583 jobs</div></div>
-    <div class="kc"><div class="kl">Solution recorded</div><div class="kv" style="color:var(--coral)">60.1%</div><div class="ks mu">4,137 / 6,889</div></div>
+    <div class="kc"><div class="kl">iPhone share</div><div class="kv" style="color:var(--purple)">66.50%</div><div class="ks mu">4,583 jobs</div></div>
+    <div class="kc"><div class="kl">Solution recorded</div><div class="kv" style="color:var(--coral)">60.10%</div><div class="ks mu">4,137 / 6,889</div></div>
   </div>
 
   <div class="r2">
@@ -1034,6 +1094,18 @@ const BRANCHES = [
 ];
 const TOTAL_JOBS = 8595;
 const TOTAL_REV = BRANCHES.reduce((s,b)=>s+b.rev,0);
+// ── Formatting Standards ──────────────────────────────────────────────────
+// Revenue / Cost → ฿1,250,000.00
+function fmtRev(n){return '฿'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+// Percentage KPI (default 2dp) → 95.75%
+function fmtPct(n,d=2){return Number(n).toFixed(d)+'%';}
+// TAT → 3.2 Days
+function fmtTAT(n){return Number(n).toFixed(1)+' Days';}
+// Integer quantity → 1,250
+function fmtQty(n){return Math.round(Number(n)).toLocaleString('en-US');}
+// Revenue axis label — full format with commas, no K/M
+function fmtRevAxis(v){ return '฿'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+// Chart-axis abbreviated (kept for backward-compat, unused on revenue)
 function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':(n/1e3).toFixed(0)+'K';}
 
 // ── TAB 1: Per-branch KPI data (all 9 branches) ──────────────────────
@@ -1166,32 +1238,32 @@ function updateKPI(){
   document.getElementById('kv_total').textContent=k.total.toLocaleString();
   const sla=k.sla5;
   const sv=document.getElementById('kv_sla5');
-  sv.textContent=sla+'%';
+  sv.textContent=fmtPct(sla);
   sv.style.color=sla>=75?'var(--teal)':sla>=60?'var(--amber)':'var(--red)';
   const sn=document.getElementById('ks_sla5');
   sn.className='ks '+(sla>=75?'ok':sla>=60?'warn':'bad');
   sn.textContent=sla>=75?'✓ ผ่าน target 80%':sla>=60?'⚠ ใกล้ target':'✕ ต่ำกว่า target 80%';
   const tv=document.getElementById('kv_tat');
-  tv.textContent=k.avg_tat+' วัน';
+  tv.textContent=fmtTAT(k.avg_tat);
   tv.style.color=k.avg_tat<=3.5?'var(--teal)':k.avg_tat<=5?'var(--amber)':'var(--red)';
   const tn=document.getElementById('ks_tat');
   tn.className='ks '+(k.avg_tat<=3.5?'ok':k.avg_tat<=5?'warn':'bad');
   tn.textContent=k.avg_tat<=3.5?'✓ เร็ว':k.avg_tat<=5?'⚠ ใกล้ limit':'✕ เกิน limit';
   const cv=document.getElementById('kv_comp');
-  cv.textContent=k.comp_rate+'%';
+  cv.textContent=fmtPct(k.comp_rate);
   cv.style.color=k.comp_rate>=95?'var(--teal)':k.comp_rate>=85?'var(--amber)':'var(--red)';
   const cn=document.getElementById('ks_comp');
   cn.className='ks '+(k.comp_rate>=95?'ok':k.comp_rate>=85?'warn':'bad');
   cn.textContent=k.comp_rate>=95?'✓ Excellent':k.comp_rate>=85?'⚠ Watch':'✕ Low completion';
   document.getElementById('kv_inw').textContent=k.inw.toLocaleString();
-  document.getElementById('ks_inw').textContent=k.inw_pct+'% ของทั้งหมด';
+  document.getElementById('ks_inw').textContent=fmtPct(k.inw_pct)+' ของทั้งหมด';
   const ov=document.getElementById('kv_oow');
-  ov.textContent=k.oow_pct+'%';
+  ov.textContent=fmtPct(k.oow_pct);
   ov.style.color=k.oow_pct>50?'var(--red)':k.oow_pct>40?'var(--amber)':'var(--teal)';
-  document.getElementById('kv_carry').textContent=k.carry_pct+'%';
+  document.getElementById('kv_carry').textContent=fmtPct(k.carry_pct);
   document.getElementById('ks_carry').textContent=k.carry.toLocaleString()+' jobs';
   document.getElementById('kv_mail').textContent=k.mail.toLocaleString();
-  document.getElementById('ks_mail').textContent=Math.round(k.mail/k.total*100)+'% ของทั้งหมด';
+  document.getElementById('ks_mail').textContent=(k.mail/k.total*100).toFixed(2)+'% ของทั้งหมด';
   document.getElementById('kpi_c1_title').textContent='SLA≤5d trend รายเดือน — '+k.short;
   buildKPICharts(k);
 }
@@ -1199,38 +1271,186 @@ updateKPI();
 
 // ── TAB 2: Revenue charts ─────────────────────────────────────────────
 new Chart(document.getElementById('rev_c1'),{type:'bar',data:{labels:MONTHS,datasets:[
-  {data:[2634289,2635392,3280475,3583136],backgroundColor:[C.amber+'aa',C.amber+'aa',C.teal+'aa',C.teal+'aa'],borderRadius:5,label:'Actual'},
-  {data:[3682000,3599500,3822000,3775000],type:'line',borderColor:C.red,borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,label:'Target'}
-]},options:{...base,scales:{...base.scales,y:{...base.scales.y,ticks:{...base.scales.y.ticks,callback:v=>'฿'+fmt(v)}}}}});
+  {data:[2634289,2635392,3280475,3583136,3175426],backgroundColor:[C.amber+'aa',C.amber+'aa',C.teal+'aa',C.teal+'aa',C.blue+'aa'],borderRadius:5,label:'Actual'},
+  {data:[3682000,3599500,3822000,3775000,3750000],type:'line',borderColor:C.red,borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,label:'Target'}
+]},options:{...base,scales:{...base.scales,y:{...base.scales.y,ticks:{...base.scales.y.ticks,callback:v=>fmtRevAxis(v)}}}}});
 new Chart(document.getElementById('rev_c2'),{type:'line',data:{labels:MONTHS,datasets:[
-  {data:[49.3,50.4,47.8,47.6],borderColor:C.blue,backgroundColor:C.blue+'22',borderWidth:2.5,fill:true,tension:0.3,pointRadius:4},
-  {data:[39,39,39,39],borderColor:C.amber,borderDash:[5,4],borderWidth:1.5,pointRadius:0}
+  {data:[49.30,50.40,47.80,47.60,39.87],borderColor:C.blue,backgroundColor:C.blue+'22',borderWidth:2.5,fill:true,tension:0.3,pointRadius:4},
+  {data:[39,39,39,39,39],borderColor:C.amber,borderDash:[5,4],borderWidth:1.5,pointRadius:0}
 ]},options:{...base,scales:{...base.scales,y:{...base.scales.y,min:35,max:55,ticks:{...base.scales.y.ticks,callback:v=>v+'%'}}}}});
 const revProd=[{n:'iPhone',v:5396594,c:C.blue},{n:'iPad',v:600370,c:C.amber},{n:'AirPods',v:583592,c:C.teal},{n:'Watch',v:113238,c:C.coral},{n:'Mac',v:181735,c:C.purple},{n:'Other',v:157763,c:C.gray}];
 new Chart(document.getElementById('rev_c3'),{type:'doughnut',data:{labels:revProd.map(p=>p.n),datasets:[{data:revProd.map(p=>p.v),backgroundColor:revProd.map(p=>p.c),borderWidth:2,borderColor:'#131627'}]},options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:false},datalabels:{color:'#fff',font:{weight:'bold',size:10},formatter:(v,ctx)=>{const s=ctx.dataset.data.reduce((a,b)=>a+b,0);const p=v/s*100;return p<5?'':p.toFixed(1)+'%';}}}}});
 document.getElementById('rev_leg3').innerHTML=revProd.map(p=>`<span><span class="ld" style="background:${p.c}"></span>${p.n}</span>`).join('');
-new Chart(document.getElementById('rev_c4'),{type:'bar',data:{labels:['Battery','Display','Back Glass','Exchange WUR','Camera','Speaker'],datasets:[{data:[3569433,1323657,151041,174103,155327,9884],backgroundColor:BCOLORS,borderRadius:4}]},options:{...base,indexAxis:'y',scales:{x:{...base.scales.x,grid:{color:gc},ticks:{...base.scales.x.ticks,callback:v=>'฿'+fmt(v)}},y:{...base.scales.y,grid:{display:false},ticks:{...base.scales.y.ticks,font:{size:10}}}}}});
+new Chart(document.getElementById('rev_c4'),{type:'bar',data:{labels:['Battery','Display','Back Glass','Exchange WUR','Camera','Speaker'],datasets:[{data:[3569433,1323657,151041,174103,155327,9884],backgroundColor:BCOLORS,borderRadius:4}]},options:{...base,indexAxis:'y',scales:{x:{...base.scales.x,grid:{color:gc},ticks:{...base.scales.x.ticks,callback:v=>fmtRevAxis(v)}},y:{...base.scales.y,grid:{display:false},ticks:{...base.scales.y.ticks,font:{size:10}}}}}});
 new Chart(document.getElementById('rev_c5'),{type:'doughnut',data:{labels:['In-warranty','OOW','Carry-in','Mail-in'],datasets:[
   {data:[2372,2781],backgroundColor:[C.blue,C.amber],borderWidth:2,borderColor:'#131627'},
   {data:[3793,795],backgroundColor:[C.teal,C.purple],borderWidth:2,borderColor:'#131627'}
 ]},options:{responsive:true,maintainAspectRatio:false,cutout:'40%',plugins:{legend:{display:false},datalabels:{color:'#fff',font:{weight:'bold',size:10},formatter:(v,ctx)=>{const s=ctx.dataset.data.reduce((a,b)=>a+b,0);const p=v/s*100;return p<5?'':p.toFixed(1)+'%';}}}}});
 document.getElementById('rev_leg5').innerHTML=`<span><span class="ld" style="background:${C.blue}"></span>In-warranty</span><span><span class="ld" style="background:${C.amber}"></span>OOW</span><span><span class="ld" style="background:${C.teal}"></span>Carry-in</span><span><span class="ld" style="background:${C.purple}"></span>Mail-in</span>`;
+// ── TAB 2: Combined Service + Labor Revenue per branch ──────────────────
+const BRANCH_REV_COMBINED = {
+  // svcRev = Service Revenue Jan–May | laborRev = Labor Jan–Apr | combinedRev = svcRev+laborRev
+  // avgRevJob = combinedRev ÷ jobs (Jan–May)
+  '__ALL__': {
+    svcRev:15308719, laborRev:1071184, combinedRev:16379903,
+    gp:6001823, jobs:8701, target:15880000, avgRevJob:1882.53
+  },
+  'iStudio: Central Ubon': {
+    svcRev:3947540, laborRev:178440, combinedRev:4125980,
+    gp:1041933, jobs:2238, target:3999000, avgRevJob:1843.60
+  },
+  'iStudio: Central Rama 3': {
+    svcRev:2031987, laborRev:143930, combinedRev:2175917,
+    gp:757431, jobs:1119, target:2067000, avgRevJob:1944.52
+  },
+  'iStudio: Central Nakhon Pathom': {
+    svcRev:1663411, laborRev:170388, combinedRev:1833799,
+    gp:849351, jobs:957, target:1874000, avgRevJob:1916.20
+  },
+  'iStudio: CentralWorld': {
+    svcRev:1620576, laborRev:54055, combinedRev:1674631,
+    gp:647077, jobs:953, target:1694000, avgRevJob:1757.22
+  },
+  'iServe: Central Mahachai': {
+    svcRev:1638642, laborRev:195508, combinedRev:1834150,
+    gp:798088, jobs:930, target:1799000, avgRevJob:1972.20
+  },
+  'iStudio: Central Chanthaburi': {
+    svcRev:1462202, laborRev:176747, combinedRev:1638949,
+    gp:795040, jobs:748, target:1451000, avgRevJob:2191.11
+  },
+  'iStudio: Central Embassy': {
+    svcRev:1027244, laborRev:46319, combinedRev:1073563,
+    gp:327296, jobs:634, target:1125000, avgRevJob:1693.32
+  },
+  'iStudio: Siam Paragon 2nd Floor': {
+    svcRev:1187174, laborRev:52388, combinedRev:1239562,
+    gp:495873, jobs:707, target:1053000, avgRevJob:1753.27
+  },
+  'iStudio: One Bangkok': {
+    svcRev:729943, laborRev:53409, combinedRev:783352,
+    gp:289734, jobs:415, target:813000, avgRevJob:1887.60
+  },
+}
+
+// Sorted by combinedRev desc for the ranking table
+// jobs = Jan–May (Jan–Apr actuals + May from Job Repair-May.csv)
 const revBranches=[
-  {n:'iStudio: Central Ubon',rev:3451894,gp:911062},{n:'iStudio: Central Rama 3',rev:2283782,gp:851125},
-  {n:'iServe: Central Mahachai',rev:1819002,gp:885952},{n:'iStudio: Central Nakhon Pathom',rev:1667141,gp:851125},
-  {n:'iStudio: Central Chanthaburi',rev:1407425,gp:765096},{n:'iStudio: Siam Paragon 2F',rev:1241290,gp:518307},
-  {n:'iStudio: Central Embassy',rev:1117112,gp:355865},{n:'iStudio: One Bangkok',rev:965420,gp:383189},
-  {n:'iStudio: CentralWorld',rev:891121,gp:355865}
+  {n:'iStudio: Central Ubon',          rev:3947540, labor:178440, combined:4125980, gp:1041933, jobs:2238, avgRevJob:1843.60},
+  {n:'iStudio: Central Rama 3',        rev:2031987, labor:143930, combined:2175917, gp:757431,  jobs:1119, avgRevJob:1944.52},
+  {n:'iServe: Central Mahachai',       rev:1638642, labor:195508, combined:1834150, gp:798088,  jobs:930,  avgRevJob:1972.20},
+  {n:'iStudio: Central Nakhon Pathom', rev:1663411, labor:170388, combined:1833799, gp:849351,  jobs:957,  avgRevJob:1916.20},
+  {n:'iStudio: CentralWorld',          rev:1620576, labor:54055,  combined:1674631, gp:647077,  jobs:953,  avgRevJob:1757.22},
+  {n:'iStudio: Central Chanthaburi',   rev:1462202, labor:176747, combined:1638949, gp:795040,  jobs:748,  avgRevJob:2191.11},
+  {n:'iStudio: Siam Paragon 2F',       rev:1187174, labor:52388,  combined:1239562, gp:495873,  jobs:707,  avgRevJob:1753.27},
+  {n:'iStudio: Central Embassy',       rev:1027244, labor:46319,  combined:1073563, gp:327296,  jobs:634,  avgRevJob:1693.32},
+  {n:'iStudio: One Bangkok',           rev:729943,  labor:53409,  combined:783352,  gp:289734,  jobs:415,  avgRevJob:1887.60},
 ];
+const TOTAL_COMBINED_REV = revBranches.reduce((s,b)=>s+b.combined,0);
 const REV_CANONICAL = {
   'iStudio: Siam Paragon 2F': 'iStudio: Siam Paragon 2nd Floor',
   'iStudio: Siam Paragon 2nd Floor': 'iStudio: Siam Paragon 2nd Floor',
 };
 function revCanonical(n){ return REV_CANONICAL[n] || n; }
+// Sort by combined rev desc
+revBranches.sort((a,b)=>b.combined-a.combined);
 document.getElementById('rev_tbl').innerHTML=revBranches.map((b,i)=>{
-  const gpPct=(b.gp/b.rev*100).toFixed(1);const pct=(b.rev/TOTAL_REV*100).toFixed(1);
-  return `<tr data-branch="${revCanonical(b.n)}"><td>${i+1}</td><td style="font-weight:600">${b.n}</td><td>฿${b.rev.toLocaleString()}</td><td>฿${b.gp.toLocaleString()}</td><td><span class="pill ${parseFloat(gpPct)>=45?'p-ok':'p-warn'}">${gpPct}%</span></td><td style="min-width:120px"><span style="font-size:11px;color:var(--muted)">${pct}%</span><div class="bw"><div class="bf" style="width:${pct}%;background:${BCOLORS[i]}"></div></div></td></tr>`;
+  const gpPct=(b.gp/b.rev*100).toFixed(2);
+  const pct=(b.combined/TOTAL_COMBINED_REV*100).toFixed(2);
+  return `<tr data-branch="${revCanonical(b.n)}">
+    <td>${i+1}</td>
+    <td style="font-weight:600">${b.n}</td>
+    <td style="text-align:right">${fmtRev(b.rev)}</td>
+    <td style="text-align:right;color:var(--amber)">${fmtRev(b.labor)}</td>
+    <td style="text-align:right;font-weight:700">${fmtRev(b.combined)}</td>
+    <td style="text-align:right;color:var(--teal)">${fmtRev(b.gp)}</td>
+    <td><span class="pill ${parseFloat(gpPct)>=45?'p-ok':'p-warn'}">${gpPct}%</span></td>
+    <td style="text-align:right">${fmtQty(b.jobs)}</td>
+    <td style="text-align:right;font-weight:600;color:var(--blue)">${fmtRev(b.avgRevJob)}</td>
+    <td style="min-width:110px"><span style="font-size:11px;color:var(--muted)">${pct}%</span><div class="bw"><div class="bf" style="width:${pct}%;background:${BCOLORS[i]}"></div></div></td>
+  </tr>`;
 }).join('');
+
+// ── TAB 2: updateRevKPI — updates KPI cards when branch filter changes ──
+function updateRevKPI(val) {
+  const d = BRANCH_REV_COMBINED[val] || BRANCH_REV_COMBINED['__ALL__'];
+  const fA = v => fmtRev(v);
+  // Card 1: YTD Revenue combined
+  const lbl = val==='__ALL__'?'YTD Revenue (Jan–May) Service+Labor':'YTD Revenue (Jan–Apr) — '+((BRANCH_REV_COMBINED[val]||{}).short||val.split(': ').pop());
+  document.getElementById('rev_kpi_lbl1').textContent = val==='__ALL__'?'YTD Revenue (Jan–May) Service+Labor':'YTD Revenue — '+val.split(': ').pop();
+  document.getElementById('rev_kpi_v1').textContent = fA(d.combinedRev);
+  document.getElementById('rev_kpi_s1').textContent = 'target '+fA(d.target)+' · Labor '+fmtRevAxis(d.laborRev);
+  // Card 2: Target achievement
+  const ach = (d.combinedRev/d.target*100).toFixed(2);
+  document.getElementById('rev_kpi_v2').textContent = ach+'%';
+  const achEl = document.getElementById('rev_kpi_s2');
+  if(parseFloat(ach)>=90){achEl.className='ks ok';achEl.textContent='✓ บรรลุ target';}
+  else if(parseFloat(ach)>=75){achEl.className='ks warn';achEl.textContent='⚠ ต่ำกว่า target';}
+  else{achEl.className='ks bad';achEl.textContent='✗ ต่ำกว่า target มาก';}
+  // Card 3: Gross Profit
+  document.getElementById('rev_kpi_v3').textContent = fA(d.gp);
+  document.getElementById('rev_kpi_s3').textContent = 'GP% '+(d.gp/d.svcRev*100).toFixed(2)+'%';
+  // Card 4: Total jobs (Jan–May)
+  document.getElementById('rev_kpi_v4').textContent = fmtQty(d.jobs);
+  document.getElementById('rev_kpi_s4').textContent = val==='__ALL__'?'Jan–May 9 สาขา':'Jan–May · '+val.split(': ').pop();
+  // Card 5: Avg Revenue / Job
+  document.getElementById('rev_kpi_v5').textContent = fmtRev(d.avgRevJob);
+  document.getElementById('rev_kpi_s5').textContent = 'Combined Rev ÷ '+fmtQty(d.jobs)+' jobs';
+}
+updateRevKPI('__ALL__');
+
+// ── TAB 2: Branch monthly Revenue & GP charts ────────────────────────────
+const branchMonthlyData = [
+  {short:'Ubon',        rev:[675143,711931,884319,876116,800031], gp:[178191,187901,233399,231234,211208]},
+  {short:'Rama 3',      rev:[345278,331877,372650,525670,456512], gp:[128679,123685,138880,195908,170279]},
+  {short:'Nakhon Pathom',rev:[285163,294407,390027,418390,275424],gp:[145584,150304,199120,213601,140742]},
+  {short:'CentralWorld',rev:[272832,310466,399681,371902,265695], gp:[108954,123983,159611,148517,106012]},
+  {short:'Mahachai',    rev:[268207,249800,361065,421966,337604], gp:[130631,121666,175858,205520,164413]},
+  {short:'Siam Paragon',rev:[212716,158802,189221,262835,363600], gp:[88821,66309,79010,109748,151985]},
+  {short:'Embassy',     rev:[205009,212330,249077,223499,137329], gp:[65307,67639,79345,71197,43808]},
+  {short:'Chanthaburi', rev:[197302,217683,291555,323627,432035], gp:[107256,118336,158493,175928,235027]},
+  {short:'One Bangkok', rev:[172639,148096,142881,159131,107196], gp:[68523,58781,56712,63161,42557]},
+];
+const REVMONTHS4 = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.'];
+
+// Stacked Revenue by Branch chart
+new Chart(document.getElementById('rev_c6'),{type:'bar',data:{
+  labels:REVMONTHS4,
+  datasets:branchMonthlyData.map((b,i)=>({label:b.short,data:b.rev,backgroundColor:BCOLORS[i]+'cc',borderRadius:3,stack:'s'}))
+},options:{...base,plugins:{legend:{display:false},datalabels:{display:false}},scales:{
+  x:{...base.scales.x,stacked:true},
+  y:{...base.scales.y,stacked:true,ticks:{...base.scales.y.ticks,callback:v=>fmtRevAxis(v)}}
+}}});
+document.getElementById('rev_leg6').innerHTML=branchMonthlyData.map((b,i)=>`<span><span class="ld" style="background:${BCOLORS[i]}"></span>${b.short}</span>`).join('');
+
+// Stacked GP by Branch chart
+new Chart(document.getElementById('rev_c7'),{type:'bar',data:{
+  labels:REVMONTHS4,
+  datasets:branchMonthlyData.map((b,i)=>({label:b.short,data:b.gp,backgroundColor:BCOLORS[i]+'cc',borderRadius:3,stack:'s'}))
+},options:{...base,plugins:{legend:{display:false},datalabels:{display:false}},scales:{
+  x:{...base.scales.x,stacked:true},
+  y:{...base.scales.y,stacked:true,ticks:{...base.scales.y.ticks,callback:v=>fmtRevAxis(v)}}
+}}});
+document.getElementById('rev_leg7').innerHTML=branchMonthlyData.map((b,i)=>`<span><span class="ld" style="background:${BCOLORS[i]}"></span>${b.short}</span>`).join('');
+
+// Monthly Revenue & GP table by branch
+document.getElementById('rev_monthly_tbody').innerHTML = (() => {
+  const f2 = v => fmtRev(v);
+  const rows = branchMonthlyData.map((b,i)=>{
+    const ytdRev = b.rev.reduce((s,v)=>s+v,0);
+    const ytdGp  = b.gp.reduce((s,v)=>s+v,0);
+    const gpPct  = (ytdGp/ytdRev*100).toFixed(2);
+    const mCols  = b.rev.map((r,m)=>`<td style="text-align:right">${f2(r)}</td><td style="text-align:right;color:var(--teal)">${f2(b.gp[m])}</td>`).join('');
+    return `<tr><td style="font-weight:600"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${BCOLORS[i]};margin-right:6px"></span>${b.short}</td>${mCols}<td style="text-align:right;font-weight:700">${f2(ytdRev)}</td><td style="text-align:right;font-weight:700;color:var(--teal)">${f2(ytdGp)}</td><td style="text-align:center"><span class="pill ${parseFloat(gpPct)>=45?'p-ok':'p-warn'}">${gpPct}%</span></td></tr>`;
+  });
+  const totRev = [0,1,2,3].map(m=>branchMonthlyData.reduce((s,b)=>s+b.rev[m],0));
+  const totGp  = [0,1,2,3].map(m=>branchMonthlyData.reduce((s,b)=>s+b.gp[m],0));
+  const ytdRevT = totRev.reduce((s,v)=>s+v,0);
+  const ytdGpT  = totGp.reduce((s,v)=>s+v,0);
+  const totCols = totRev.map((r,m)=>`<td style="text-align:right;font-weight:700">${f2(r)}</td><td style="text-align:right;font-weight:700;color:var(--teal)">${f2(totGp[m])}</td>`).join('');
+  rows.push(`<tr style="border-top:2px solid var(--border2);background:var(--card2)"><td style="font-weight:700">รวมทุกสาขา</td>${totCols}<td style="text-align:right;font-weight:700">${f2(ytdRevT)}</td><td style="text-align:right;font-weight:700;color:var(--teal)">${f2(ytdGpT)}</td><td style="text-align:center"><span class="pill p-ok">${(ytdGpT/ytdRevT*100).toFixed(1)}%</span></td></tr>`);
+  return rows.join('');
+})();
 
 // ── TAB 3: Job 9 branches charts ───────────────────────────────────────
 const stacked_ds=BRANCHES.map((b,i)=>({label:b.short,data:b.jobs,backgroundColor:BCOLORS[i]+'bb',borderRadius:3,stack:'s'}));
@@ -1250,8 +1470,8 @@ new Chart(document.getElementById('job_c5'),{type:'doughnut',data:{labels:['Comp
 document.getElementById('job_leg5').innerHTML=`<span><span class="ld" style="background:${C.teal}"></span>Completed</span><span><span class="ld" style="background:${C.blue}"></span>Rep.Finished</span><span><span class="ld" style="background:${C.amber}"></span>In Progress</span>`;
 document.getElementById('job_tbl').innerHTML=[...BRANCHES].sort((a,b)=>b.total-a.total).map((b,i)=>{
   const slaClass=b.sla>=75?'p-ok':b.sla>=60?'p-warn':'p-bad';
-  const pct=(b.total/TOTAL_JOBS*100).toFixed(1);
-  return `<tr data-branch="${b.name}"><td>${i+1}</td><td style="font-weight:600">${b.short}</td>${b.jobs.map(j=>`<td>${j.toLocaleString()}</td>`).join('')}<td style="font-weight:700">${b.total.toLocaleString()}</td><td>${b.avgTAT.toFixed(1)}d</td><td><span class="pill ${slaClass}">${b.sla}%</span></td><td>฿${fmt(b.rev)}</td><td style="min-width:90px"><span style="font-size:11px;color:var(--muted)">${pct}%</span><div class="bw"><div class="bf" style="width:${(b.total/1785*100).toFixed(0)}%;background:${BCOLORS[BRANCHES.indexOf(b)]}"></div></div></td></tr>`;
+  const pct=(b.total/TOTAL_JOBS*100).toFixed(2);
+  return `<tr data-branch="${b.name}"><td>${i+1}</td><td style="font-weight:600">${b.short}</td>${b.jobs.map(j=>`<td>${j.toLocaleString()}</td>`).join('')}<td style="font-weight:700">${b.total.toLocaleString()}</td><td>${fmtTAT(b.avgTAT)}</td><td><span class="pill ${slaClass}">${fmtPct(b.sla)}</span></td><td style="text-align:right">${fmtRev(b.rev)}</td><td style="min-width:90px"><span style="font-size:11px;color:var(--muted)">${pct}%</span><div class="bw"><div class="bf" style="width:${(b.total/1785*100).toFixed(0)}%;background:${BCOLORS[BRANCHES.indexOf(b)]}"></div></div></td></tr>`;
 }).join('');
 
 // ── TAB 4: Labor Reconciliation charts ───────────────────────────────
@@ -1266,11 +1486,11 @@ const labBranches=[
   {n:'Siam Paragon',a:52388,m:82.6,e:12.2},
   {n:'Embassy',a:46319,m:85.9,e:31.2}
 ];
-new Chart(document.getElementById('lab_c1'),{type:'bar',data:{labels:labBranches.map(b=>b.n),datasets:[{data:labBranches.map(b=>b.a),backgroundColor:C.amber+'bb',borderRadius:4}]},options:{...base,indexAxis:'y',scales:{x:{...base.scales.x,grid:{color:gc},ticks:{...base.scales.x.ticks,callback:v=>'฿'+(v/1000).toFixed(0)+'K'}},y:{...base.scales.y,grid:{display:false},ticks:{...base.scales.y.ticks,font:{size:10}}}}}});
+new Chart(document.getElementById('lab_c1'),{type:'bar',data:{labels:labBranches.map(b=>b.n),datasets:[{data:labBranches.map(b=>b.a),backgroundColor:C.amber+'bb',borderRadius:4}]},options:{...base,indexAxis:'y',scales:{x:{...base.scales.x,grid:{color:gc},ticks:{...base.scales.x.ticks,callback:v=>fmtRevAxis(v)}},y:{...base.scales.y,grid:{display:false},ticks:{...base.scales.y.ticks,font:{size:10}}}}}});
 new Chart(document.getElementById('lab_c2'),{type:'bar',data:{labels:['Jan 26','Feb 26','Mar 26','Apr 26'],datasets:[
   {label:'Revenue (THB)',data:[218186,289815,298480,264703],backgroundColor:[C.blue+'bb',C.teal+'bb',C.amber+'bb',C.coral+'bb'],borderRadius:5,yAxisID:'y'},
   {label:'Records',data:[363,470,469,415],type:'line',borderColor:C.muted,borderDash:[4,3],borderWidth:1.5,pointRadius:4,fill:false,yAxisID:'y2'}
-]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:11}},grid:{display:false}},y:{ticks:{color:C.amber,font:{size:10},callback:v=>'฿'+(v/1000).toFixed(0)+'K'},grid:{color:gc}},y2:{ticks:{color:tc,font:{size:10}},grid:{display:false},position:'right'}}}});
+]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc,font:{size:11}},grid:{display:false}},y:{ticks:{color:C.amber,font:{size:10},callback:v=>fmtRevAxis(v)},grid:{color:gc}},y2:{ticks:{color:tc,font:{size:10}},grid:{display:false},position:'right'}}}});
 const labProd=[
   {n:'iPhone',a:564368,c:C.blue},
   {n:'iPad',a:175208,c:C.amber},
@@ -1313,7 +1533,7 @@ new Chart(document.getElementById('lab_c7'),{type:'bar',data:{labels:labUnmatche
 
 // ── TAB 5: Branch performance charts ─────────────────────────────────
 new Chart(document.getElementById('bp_c1'),{type:'bar',data:{labels:BRANCHES.map(b=>b.short),datasets:[{data:BRANCHES.map(b=>b.total),backgroundColor:BCOLORS,borderRadius:5}]},options:{...base,scales:{...base.scales,x:{...base.scales.x,ticks:{...base.scales.x.ticks,font:{size:10}}}}}});
-new Chart(document.getElementById('bp_c2'),{type:'bar',data:{labels:[...BRANCHES].sort((a,b)=>b.rev-a.rev).map(b=>b.short),datasets:[{data:[...BRANCHES].sort((a,b)=>b.rev-a.rev).map(b=>b.rev),backgroundColor:[...BRANCHES].sort((a,b)=>b.rev-a.rev).map((_,i)=>BCOLORS[i]+'bb'),borderRadius:5}]},options:{...base,scales:{...base.scales,y:{...base.scales.y,ticks:{...base.scales.y.ticks,callback:v=>'฿'+fmt(v)}},x:{...base.scales.x,ticks:{...base.scales.x.ticks,font:{size:10}}}}}});
+new Chart(document.getElementById('bp_c2'),{type:'bar',data:{labels:[...BRANCHES].sort((a,b)=>b.rev-a.rev).map(b=>b.short),datasets:[{data:[...BRANCHES].sort((a,b)=>b.rev-a.rev).map(b=>b.rev),backgroundColor:[...BRANCHES].sort((a,b)=>b.rev-a.rev).map((_,i)=>BCOLORS[i]+'bb'),borderRadius:5}]},options:{...base,scales:{...base.scales,y:{...base.scales.y,ticks:{...base.scales.y.ticks,callback:v=>fmtRevAxis(v)}},x:{...base.scales.x,ticks:{...base.scales.x.ticks,font:{size:10}}}}}});
 new Chart(document.getElementById('bp_c3'),{type:'scatter',data:{datasets:[{data:BRANCHES.map(b=>({x:b.avgTAT,y:b.sla,label:b.short})),backgroundColor:BCOLORS,pointRadius:8,pointHoverRadius:10}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${BRANCHES[c.dataIndex].short}: TAT=${c.parsed.x}d SLA=${c.parsed.y}%`}}},scales:{x:{min:1,max:9,ticks:{color:tc,callback:v=>v+'d'},grid:{color:gc},title:{display:true,text:'Avg TAT (วัน)',color:tc}},y:{min:40,max:100,ticks:{color:tc,callback:v=>v+'%'},grid:{color:gc},title:{display:true,text:'SLA%',color:tc}}}}});
 new Chart(document.getElementById('bp_c4'),{type:'bar',data:{labels:BRANCHES.map(b=>b.short),datasets:[{data:BRANCHES.map(b=>+(b.oow/(b.inw+b.oow)*100).toFixed(1)),backgroundColor:BRANCHES.map(b=>{const p=b.oow/(b.inw+b.oow)*100;return p>50?C.red+'bb':p>40?C.amber+'bb':C.teal+'bb';}),borderRadius:4}]},options:{...base,scales:{...base.scales,y:{...base.scales.y,max:70,ticks:{...base.scales.y.ticks,callback:v=>v+'%'}},x:{...base.scales.x,ticks:{...base.scales.x.ticks,font:{size:10}}}}}});
 // ── TAB 6: Solution & Model ───────────────────────────────────────────
@@ -1427,7 +1647,7 @@ document.getElementById('sm_mod_tbody').innerHTML=MOD_TBL_BRANCHES.map(r=>`
   </tr>`).join('');
 
 document.getElementById('bp_tbl').innerHTML=[...BRANCHES].sort((a,b)=>b.total-a.total).map((b,i)=>{
-  const oowPct=(b.oow/(b.inw+b.oow)*100).toFixed(0);
+  const oowPct=(b.oow/(b.inw+b.oow)*100).toFixed(2);
   const slaClass=b.sla>=75?'p-ok':b.sla>=60?'p-warn':'p-bad';
   const tatClass=b.avgTAT<=3.5?'p-ok':b.avgTAT<=5?'p-warn':'p-bad';
   const score=((b.sla/100*0.5)+(1-b.avgTAT/10)*0.3+(b.inw/(b.inw+b.oow)*0.2))*100;
@@ -1436,11 +1656,11 @@ document.getElementById('bp_tbl').innerHTML=[...BRANCHES].sort((a,b)=>b.total-a.
     <td>${i+1}</td>
     <td style="font-weight:600">${b.short}</td>
     <td>${b.total.toLocaleString()}</td>
-    <td>฿${fmt(b.rev)}</td>
-    <td>฿${Math.round(b.rev/b.total).toLocaleString()}</td>
-    <td><span class="pill ${tatClass}">${b.avgTAT.toFixed(1)}d</span></td>
-    <td><span class="pill ${slaClass}">${b.sla}%</span></td>
-    <td><span class="pill ${parseFloat(oowPct)>50?'p-bad':parseFloat(oowPct)>40?'p-warn':'p-ok'}">${oowPct}%</span></td>
+    <td style="text-align:right">${fmtRev(b.rev)}</td>
+    <td style="text-align:right">${fmtRev(Math.round(b.rev/b.total))}</td>
+    <td>${fmtTAT(b.avgTAT)}</td>
+    <td><span class="pill ${slaClass}">${fmtPct(b.sla)}</span></td>
+    <td><span class="pill ${parseFloat(oowPct)>50?'p-bad':parseFloat(oowPct)>40?'p-warn':'p-ok'}">${fmtPct(oowPct)}</span></td>
     <td>${b.inw.toLocaleString()}</td>
     <td><span class="pill ${scoreClass}">${score.toFixed(0)} pts</span></td>
   </tr>`;
@@ -1750,12 +1970,12 @@ const AC_MODEL_DATA = [
   const totalRev   = RVL.reduce((s,b)=>s+b.rev,0);
   const totalLab   = RVL.reduce((s,b)=>s+b.labor,0);
   const totalNet   = totalRev - totalLab;
-  const overallPct = (totalLab/totalRev*100).toFixed(1);
-  function fmtB(n){ return n>=1e6?(n/1e6).toFixed(2)+'M':(n/1e3).toFixed(0)+'K'; }
+  const overallPct = (totalLab/totalRev*100).toFixed(2);
+  function fmtB(n){ return n>=1e6?(n/1e6).toFixed(2)+'M':(n/1e3).toFixed(0)+'K'; } // chart-axis only
 
-  document.getElementById('rvl_total_rev').textContent  = fmtB(totalRev);
-  document.getElementById('rvl_total_lab').textContent  = fmtB(totalLab);
-  document.getElementById('rvl_total_net').textContent  = fmtB(totalNet);
+  document.getElementById('rvl_total_rev').textContent  = fmtRevAxis(totalRev);
+  document.getElementById('rvl_total_lab').textContent  = fmtRevAxis(totalLab);
+  document.getElementById('rvl_total_net').textContent  = fmtRevAxis(totalNet);
   document.getElementById('rvl_lab_pct').textContent    = overallPct+'%';
 
   // ── Branch table ───────────────────────────────────────────────────────
@@ -1763,7 +1983,7 @@ const AC_MODEL_DATA = [
   const labColors = ['#1D9E75','#1D9E75','#BA7517','#BA7517','#E24B4A','#1D9E75','#1D9E75','#1D9E75','#BA7517'];
   RVL.forEach(function(b,i){
     const net   = b.rev - b.labor;
-    const pct   = (b.labor/b.rev*100).toFixed(1);
+    const pct   = (b.labor/b.rev*100).toFixed(2);
     const pctN  = parseFloat(pct);
     const cls   = pctN<=7?'p-ok':pctN<=12?'p-warn':'p-bad';
     const barW  = Math.min(pct,25);
@@ -1795,7 +2015,7 @@ const AC_MODEL_DATA = [
       plugins:{ legend:{ position:'top', labels:{ font:{size:11} }}, datalabels:{display:false} },
       scales:{
         x:{ grid:{display:false}, ticks:{font:{size:11}} },
-        y:{ grid:{color:'#1E2236'}, ticks:{ callback:v=>v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'K', font:{size:10} } }
+        y:{ grid:{color:'#1E2236'}, ticks:{ callback:v=>fmtRevAxis(v), font:{size:10} } }
       }
     }
   });
@@ -1810,7 +2030,7 @@ const AC_MODEL_DATA = [
       datasets: RVL.map(function(b,i){
         return {
           label: b.short,
-          data: b.monthly_rev.map(function(r,m){ return r>0?parseFloat((b.monthly_lab[m]/r*100).toFixed(1)):0; }),
+          data: b.monthly_rev.map(function(r,m){ return r>0?parseFloat((b.monthly_lab[m]/r*100).toFixed(2)):0; }),
           borderColor: COLORS[i], backgroundColor: COLORS[i]+'20',
           borderWidth:2, pointRadius:4, tension:0.3
         };
@@ -1819,7 +2039,7 @@ const AC_MODEL_DATA = [
     options:{
       responsive:true, maintainAspectRatio:false,
       plugins:{ legend:{ position:'right', labels:{ font:{size:10}, boxWidth:12 }}, datalabels:{display:false},
-        tooltip:{ callbacks:{ label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'%' }}
+        tooltip:{ callbacks:{ label:ctx=>ctx.dataset.label+': '+ctx.parsed.y.toFixed(2)+'%' }}
       },
       scales:{
         x:{ grid:{display:false} },
@@ -1835,9 +2055,9 @@ const AC_MODEL_DATA = [
     let row = '<tr data-branch="'+b.fn+'" style="background:'+bg+'"><td style="padding:7px 10px;font-weight:700">'+b.short+'</td>';
     b.monthly_rev.forEach(function(r,m){
       const lab = b.monthly_lab[m];
-      const pct = r>0?(lab/r*100).toFixed(1):'-';
+      const pct = r>0?(lab/r*100).toFixed(2):'-';
       const cls = parseFloat(pct)<=7?'p-ok':parseFloat(pct)<=12?'p-warn':'p-bad';
-      row += '<td style="padding:7px 8px;text-align:right;font-size:12px">'+(r/1000).toFixed(0)+'K</td>'+
+      row += '<td style="padding:7px 8px;text-align:right;font-size:12px">'+fmtRevAxis(r)+'</td>'+
              '<td style="padding:7px 8px;text-align:center"><span class="pill '+cls+'" style="font-size:10px">'+pct+'%</span></td>';
     });
     row += '</tr>';
@@ -1863,7 +2083,7 @@ const AC_MODEL_DATA = [
       plugins:{ legend:{ position:'top', labels:{ font:{size:11} }}, datalabels:{display:false} },
       scales:{
         x:{ grid:{display:false}, stacked:true },
-        y:{ grid:{color:'#1E2236'}, stacked:true, ticks:{ callback:v=>v>=1e6?(v/1e6).toFixed(1)+'M':(v/1e3).toFixed(0)+'K', font:{size:10} } }
+        y:{ grid:{color:'#1E2236'}, stacked:true, ticks:{ callback:v=>fmtRevAxis(v), font:{size:10} } }
       }
     }
   });
@@ -2036,6 +2256,9 @@ function filterAllTabs(val) {
   // 1. Sync Tab 0 local selector + KPI
   const bs = document.getElementById('branchSelect');
   if (bs) { bs.value = val; updateKPI(); }
+
+  // 1b. Update Tab 2 Revenue KPI cards
+  if (typeof updateRevKPI === 'function') updateRevKPI(val);
 
   // 2. Sync Tab 6 (Deep Dive) local selector + dive charts
   const dd = document.getElementById('ddBranch');
